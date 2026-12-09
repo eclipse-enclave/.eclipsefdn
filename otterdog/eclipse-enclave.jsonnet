@@ -50,6 +50,17 @@ orgs.newOrg('ecd.enclave', 'eclipse-enclave') {
       workflows+: {
         default_workflow_permissions: "write",
       },
+      actions_policies: [
+        orgs.newRepoActionsPolicy('pull_request_target') {
+          include_workflows: [
+            ".github/workflows/website-preview-build.yml",
+            ".github/workflows/website-preview-remove.yml",
+          ],
+          allowed_events: [
+            "pull_request_target",
+          ],
+        },
+      ],
       branch_protection_rules: [
         orgs.newBranchProtectionRule('main') {
           required_approving_review_count: 0,
