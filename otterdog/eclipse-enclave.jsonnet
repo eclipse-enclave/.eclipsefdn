@@ -13,6 +13,14 @@ orgs.newOrg('ecd.enclave', 'eclipse-enclave') {
       default_workflow_permissions: "write",
     },
   },
+  teams+: [
+    orgs.newTeam('pr-stewards') {
+      description: "Committers who take care of pull requests and move them through the review flow",
+      members+: [
+        "fismif"
+      ],
+    },
+  ],
   secrets+: [
     orgs.newOrgSecret('DEPLOY_TOKEN') {
       value: "pass:bots/ecd.enclave/github.com/api-token-hd7681",
